@@ -9,23 +9,20 @@
 // CREDITS
 //   Written by Michal Cichon
 //------------------------------------------------------------------------------
-# ifndef __IMGUI_NODE_EDITOR_INTERNAL_INL__
-# define __IMGUI_NODE_EDITOR_INTERNAL_INL__
-# pragma once
-
+#ifndef __IMGUI_NODE_EDITOR_INTERNAL_INL__
+#define __IMGUI_NODE_EDITOR_INTERNAL_INL__
+#pragma once
 
 //------------------------------------------------------------------------------
-# include "imgui_node_editor_internal.h"
-
+#include "imgui_node_editor_internal.h"
 
 //------------------------------------------------------------------------------
 namespace ax {
 namespace NodeEditor {
 namespace Detail {
 
-
 //------------------------------------------------------------------------------
-//inline ImRect ToRect(const ax::rectf& rect)
+// inline ImRect ToRect(const ax::rectf& rect)
 //{
 //    return ImRect(
 //        to_imvec(rect.top_left()),
@@ -33,7 +30,7 @@ namespace Detail {
 //    );
 //}
 //
-//inline ImRect ToRect(const ax::rect& rect)
+// inline ImRect ToRect(const ax::rect& rect)
 //{
 //    return ImRect(
 //        to_imvec(rect.top_left()),
@@ -41,25 +38,19 @@ namespace Detail {
 //    );
 //}
 
-inline ImRect ImGui_GetItemRect()
-{
-    return ImRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax());
-}
+inline ImRect ImGui_GetItemRect() { return ImRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax()); }
 
-inline ImVec2 ImGui_GetMouseClickPos(ImGuiMouseButton buttonIndex)
-{
-    if (ImGui::IsMouseDown(buttonIndex))
-        return ImGui::GetIO().MouseClickedPos[buttonIndex];
-    else
-        return ImGui::GetMousePos();
+inline ImVec2 ImGui_GetMouseClickPos(ImGuiMouseButton buttonIndex) {
+  if (ImGui::IsMouseDown(buttonIndex))
+    return ImGui::GetIO().MouseClickedPos[buttonIndex];
+  else
+    return ImGui::GetMousePos();
 }
-
 
 //------------------------------------------------------------------------------
 } // namespace Detail
-} // namespace Editor
+} // namespace NodeEditor
 } // namespace ax
 
-
 //------------------------------------------------------------------------------
-# endif // __IMGUI_NODE_EDITOR_INTERNAL_INL__
+#endif // __IMGUI_NODE_EDITOR_INTERNAL_INL__

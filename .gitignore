@@ -9,3 +9,9 @@ bin
 *.user
 *.ini
 *.json
+
+.zig-cache/
+zig-out/
+.cache/
+
+compile-commands.json
