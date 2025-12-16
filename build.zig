@@ -1,6 +1,9 @@
 const std = @import("std");
 const zcc = @import("compile_commands");
 
+const sokol = @import("sokol");
+const cimgui = @import("cimgui");
+
 pub fn build(b: *std.Build) !void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -30,15 +33,12 @@ pub fn build(b: *std.Build) !void {
         .link_libcpp = true,
         .target = target,
         .optimize = optimize,
+        .root_source_file = b.path("node_editor.zig"),
     });
     if (lazy_dep_cimgui) |dep_cimgui| {
         mod_imgui_node_editor.addIncludePath(dep_cimgui.path("src"));
-
-        if (lazy_dep_sokol) |dep_sokol| {
-            dep_sokol.artifact("sokol_clib").addIncludePath(dep_cimgui.path("src"));
-            dep_sokol.artifact("sokol_clib").linkLibrary(dep_cimgui.artifact("cimgui_clib"));
-        }
     }
+
     mod_imgui_node_editor.addIncludePath(b.path("."));
     mod_imgui_node_editor.addCSourceFiles(.{
         .flags = cflags.items,
@@ -51,21 +51,6 @@ pub fn build(b: *std.Build) !void {
             "imgui_node_editor_api.cpp",
         },
     });
-    // mod_cimgui_node_editor.addCSourceFiles(.{
-    //     .flags = cflags.items,
-    //     .language = .cpp,
-    //     .root = b.path("."),
-    //     .files = &[_][]const u8{
-    //         "crude_json.cpp",
-    //         "imgui_canvas.cpp",
-    //         "imgui_node_editor_api.cpp",
-    //     },
-    // });
-    // mod_imgui_node_editor.addCSourceFile(.{
-    //     .flags = cflags.items,
-    //     .language = .c,
-    //     .file = b.path("cimgui_node_editor.cpp"),
-    // });
 
     const lib_imgui_node_editor = b.addLibrary(.{
         .name = "lib_imgui-node-editor",
@@ -76,7 +61,30 @@ pub fn build(b: *std.Build) !void {
 
     b.installArtifact(lib_imgui_node_editor);
 
-    _ = examples_step;
+    if (lazy_dep_cimgui) |dep_cimgui| {
+        mod_imgui_node_editor.linkLibrary(dep_cimgui.artifact("cimgui_clib"));
+        if (lazy_dep_sokol) |dep_sokol| {
+            dep_sokol.artifact("sokol_clib").addIncludePath(dep_cimgui.path("src"));
+            dep_sokol.artifact("sokol_clib").linkLibrary(dep_cimgui.artifact("cimgui_clib"));
+            const exe = b.addExecutable(.{
+                .name = "simple-example",
+                .root_module = b.addModule("simple-example", .{
+                    .root_source_file = b.path("examples/sokol-simple-example/sokol-simple-example.zig"),
+                    .target = target,
+                    .optimize = optimize,
+                    .imports = &.{
+                        .{ .name = "sokol", .module = dep_sokol.module("sokol") },
+                        .{ .name = "cimgui", .module = dep_cimgui.module("cimgui") },
+                        .{ .name = "node-editor", .module = mod_imgui_node_editor },
+                    },
+                }),
+            });
+
+            examples_step.dependOn(&b.addInstallArtifact(exe, .{}).step);
+
+            b.step("run-simple", "Run demo").dependOn(&b.addRunArtifact(exe).step);
+        }
+    }
 
     _ = zcc.createStep(b, "compile_commands", targets.toOwnedSlice(b.allocator) catch @panic("OOM"));
 }

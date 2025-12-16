@@ -365,7 +365,9 @@ private:
   struct cursor_state {
     cursor_state(parser *p) : m_Owner(p), m_LastCursor(p->m_Cursor) {}
 
-    void reset() { m_Owner->m_Cursor = m_LastCursor; }
+    void reset() {
+      m_Owner->m_Cursor = m_LastCursor;
+    }
 
     bool operator()(bool accept) {
       if (!accept)
@@ -380,7 +382,9 @@ private:
     const char *m_LastCursor;
   };
 
-  cursor_state state() { return cursor_state(this); }
+  cursor_state state() {
+    return cursor_state(this);
+  }
 
   bool accept_value(value &result) {
     return accept_object(result) || accept_array(result) || accept_string(result) || accept_number(result) ||
@@ -746,7 +750,9 @@ private:
       return -1;
   }
 
-  bool expect(char c) { return peek() == c; }
+  bool expect(char c) {
+    return peek() == c;
+  }
 
   bool advance(int count = 1) {
     if (m_Cursor + count > m_End) {
@@ -759,7 +765,9 @@ private:
     return true;
   }
 
-  bool eof() const { return m_Cursor == m_End; }
+  bool eof() const {
+    return m_Cursor == m_End;
+  }
 
   const char *m_Cursor;
   const char *m_End;

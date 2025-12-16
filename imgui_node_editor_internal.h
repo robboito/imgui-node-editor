@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// VERSION 0.9.1
+// VERSION 0.9.4
 //
 // LICENSE
 //   This software is dual-licensed to the public domain and under the following
@@ -96,7 +96,9 @@ struct FringeScaleRef {
   }
 };
 
-static inline float &ImFringeScaleRef(ImDrawList *drawList) { return FringeScaleRef::Get<ImDrawList>(drawList); }
+static inline float &ImFringeScaleRef(ImDrawList *drawList) {
+  return FringeScaleRef::Get<ImDrawList>(drawList);
+}
 
 struct FringeScaleScope {
 
@@ -104,7 +106,9 @@ struct FringeScaleScope {
     ImFringeScaleRef(ImGui::GetWindowDrawList()) = scale;
   }
 
-  ~FringeScaleScope() { ImFringeScaleRef(ImGui::GetWindowDrawList()) = m_LastFringeScale; }
+  ~FringeScaleScope() {
+    ImFringeScaleRef(ImGui::GetWindowDrawList()) = m_LastFringeScale;
+  }
 
 private:
   float m_LastFringeScale;
@@ -131,9 +135,15 @@ struct ObjectId final : Details::SafePointerType<ObjectId> {
   ObjectId(NodeId nodeId) : Super(nodeId.AsPointer()), m_Type(ObjectType::Node) {}
   ObjectId(LinkId linkId) : Super(linkId.AsPointer()), m_Type(ObjectType::Link) {}
 
-  explicit operator PinId() const { return AsPinId(); }
-  explicit operator NodeId() const { return AsNodeId(); }
-  explicit operator LinkId() const { return AsLinkId(); }
+  explicit operator PinId() const {
+    return AsPinId();
+  }
+  explicit operator NodeId() const {
+    return AsNodeId();
+  }
+  explicit operator LinkId() const {
+    return AsLinkId();
+  }
 
   PinId AsPinId() const {
     IM_ASSERT(IsPinId());
@@ -148,11 +158,19 @@ struct ObjectId final : Details::SafePointerType<ObjectId> {
     return LinkId(AsPointer());
   }
 
-  bool IsPinId() const { return m_Type == ObjectType::Pin; }
-  bool IsNodeId() const { return m_Type == ObjectType::Node; }
-  bool IsLinkId() const { return m_Type == ObjectType::Link; }
+  bool IsPinId() const {
+    return m_Type == ObjectType::Pin;
+  }
+  bool IsNodeId() const {
+    return m_Type == ObjectType::Node;
+  }
+  bool IsLinkId() const {
+    return m_Type == ObjectType::Link;
+  }
 
-  ObjectType Type() const { return m_Type; }
+  ObjectType Type() const {
+    return m_Type;
+  }
 
 private:
   ObjectType m_Type;
@@ -168,13 +186,23 @@ template <typename T, typename Id = typename T::IdType> struct ObjectWrapper {
   Id m_ID;
   T *m_Object;
 
-  T *operator->() { return m_Object; }
-  const T *operator->() const { return m_Object; }
+  T *operator->() {
+    return m_Object;
+  }
+  const T *operator->() const {
+    return m_Object;
+  }
 
-  operator T *() { return m_Object; }
-  operator const T *() const { return m_Object; }
+  operator T *() {
+    return m_Object;
+  }
+  operator const T *() const {
+    return m_Object;
+  }
 
-  bool operator<(const ObjectWrapper &rhs) const { return m_ID.AsPointer() < rhs.m_ID.AsPointer(); }
+  bool operator<(const ObjectWrapper &rhs) const {
+    return m_ID.AsPointer() < rhs.m_ID.AsPointer();
+  }
 };
 
 struct Object {
@@ -221,21 +249,33 @@ struct Object {
     return ImGui::IsRectVisible(bounds.Min, bounds.Max);
   }
 
-  virtual void Reset() { m_IsLive = false; }
+  virtual void Reset() {
+    m_IsLive = false;
+  }
 
   virtual void Draw(ImDrawList *drawList, DrawFlags flags = None) = 0;
 
-  virtual bool AcceptDrag() { return false; }
-  virtual void UpdateDrag(const ImVec2 &offset) { IM_UNUSED(offset); }
-  virtual bool EndDrag() { return false; }
-  virtual ImVec2 DragStartLocation() { return GetBounds().Min; }
+  virtual bool AcceptDrag() {
+    return false;
+  }
+  virtual void UpdateDrag(const ImVec2 &offset) {
+    IM_UNUSED(offset);
+  }
+  virtual bool EndDrag() {
+    return false;
+  }
+  virtual ImVec2 DragStartLocation() {
+    return GetBounds().Min;
+  }
 
   virtual bool IsDraggable() {
     bool result = AcceptDrag();
     EndDrag();
     return result;
   }
-  virtual bool IsSelectable() { return false; }
+  virtual bool IsSelectable() {
+    return false;
+  }
 
   virtual bool TestHit(const ImVec2 &point, float extraThickness = 0.0f) const {
     if (!m_IsLive)
@@ -259,9 +299,15 @@ struct Object {
 
   virtual ImRect GetBounds() const = 0;
 
-  virtual Node *AsNode() { return nullptr; }
-  virtual Pin *AsPin() { return nullptr; }
-  virtual Link *AsLink() { return nullptr; }
+  virtual Node *AsNode() {
+    return nullptr;
+  }
+  virtual Pin *AsPin() {
+    return nullptr;
+  }
+  virtual Link *AsLink() {
+    return nullptr;
+  }
 };
 
 struct Pin final : Object {
@@ -293,7 +339,9 @@ struct Pin final : Object {
         m_Dir(0, 0), m_Strength(0), m_Radius(0), m_ArrowSize(0), m_ArrowWidth(0), m_SnapLinkToDir(true),
         m_HasConnection(false), m_HadConnection(false) {}
 
-  virtual ObjectId ID() override { return m_ID; }
+  virtual ObjectId ID() override {
+    return m_ID;
+  }
 
   virtual void Reset() override final {
     m_HadConnection = m_HasConnection && m_IsLive;
@@ -307,9 +355,13 @@ struct Pin final : Object {
   ImVec2 GetClosestPoint(const ImVec2 &p) const;
   ImLine GetClosestLine(const Pin *pin) const;
 
-  virtual ImRect GetBounds() const override final { return m_Bounds; }
+  virtual ImRect GetBounds() const override final {
+    return m_Bounds;
+  }
 
-  virtual Pin *AsPin() override final { return this; }
+  virtual Pin *AsPin() override final {
+    return this;
+  }
 };
 
 enum class NodeType { Node, Group };
@@ -368,28 +420,40 @@ struct Node final : Object {
         m_Rounding(0), m_GroupBounds(), m_HighlightConnectedLinks(false), m_RestoreState(false),
         m_CenterOnScreen(false) {}
 
-  virtual ObjectId ID() override { return m_ID; }
+  virtual ObjectId ID() override {
+    return m_ID;
+  }
 
   bool AcceptDrag() override;
   void UpdateDrag(const ImVec2 &offset) override;
   bool EndDrag() override; // return true, when changed
-  ImVec2 DragStartLocation() override { return m_DragStart; }
+  ImVec2 DragStartLocation() override {
+    return m_DragStart;
+  }
 
-  virtual bool IsSelectable() override { return true; }
+  virtual bool IsSelectable() override {
+    return true;
+  }
 
   virtual void Draw(ImDrawList *drawList, DrawFlags flags = None) override final;
   void DrawBorder(ImDrawList *drawList, ImU32 color, float thickness = 1.0f, float offset = 0.0f);
 
   void GetGroupedNodes(std::vector<Node *> &result, bool append = false);
 
-  void CenterOnScreenInNextFrame() { m_CenterOnScreen = true; }
+  void CenterOnScreenInNextFrame() {
+    m_CenterOnScreen = true;
+  }
 
   ImRect GetRegionBounds(NodeRegion region) const;
   NodeRegion GetRegion(const ImVec2 &point) const;
 
-  virtual ImRect GetBounds() const override final { return m_Bounds; }
+  virtual ImRect GetBounds() const override final {
+    return m_Bounds;
+  }
 
-  virtual Node *AsNode() override final { return this; }
+  virtual Node *AsNode() override final {
+    return this;
+  }
 };
 
 struct Link final : Object {
@@ -407,9 +471,13 @@ struct Link final : Object {
   Link(EditorContext *editor, LinkId id)
       : Object(editor), m_ID(id), m_StartPin(nullptr), m_EndPin(nullptr), m_Color(IM_COL32_WHITE), m_Thickness(1.0f) {}
 
-  virtual ObjectId ID() override { return m_ID; }
+  virtual ObjectId ID() override {
+    return m_ID;
+  }
 
-  virtual bool IsSelectable() override { return true; }
+  virtual bool IsSelectable() override {
+    return true;
+  }
 
   virtual void Draw(ImDrawList *drawList, DrawFlags flags = None) override final;
   void Draw(ImDrawList *drawList, ImU32 color, float extraThickness = 0.0f) const;
@@ -423,7 +491,9 @@ struct Link final : Object {
 
   virtual ImRect GetBounds() const override final;
 
-  virtual Link *AsLink() override final { return this; }
+  virtual Link *AsLink() override final {
+    return this;
+  }
 };
 
 struct NodeSettings {
@@ -499,8 +569,13 @@ struct Control {
 
   Control() : Control(nullptr, nullptr, nullptr, nullptr, false, false, -1, -1) {}
 
-  Control(Object *hotObject, Object *activeObject, Object *clickedObject, Object *doubleClickedObject,
-          bool backgroundHot, bool backgroundActive, int backgroundClickButtonIndex,
+  Control(Object *hotObject,
+          Object *activeObject,
+          Object *clickedObject,
+          Object *doubleClickedObject,
+          bool backgroundHot,
+          bool backgroundActive,
+          int backgroundClickButtonIndex,
           int backgroundDoubleClickButtonIndex)
       : HotObject(hotObject), ActiveObject(activeObject), ClickedObject(clickedObject),
         DoubleClickedObject(doubleClickedObject), HotNode(nullptr), ActiveNode(nullptr), ClickedNode(nullptr),
@@ -566,16 +641,22 @@ struct Animation {
   void Finish();
   void Update();
 
-  bool IsPlaying() const { return m_State == Playing; }
+  bool IsPlaying() const {
+    return m_State == Playing;
+  }
 
-  float GetProgress() const { return m_Time / m_Duration; }
+  float GetProgress() const {
+    return m_Time / m_Duration;
+  }
 
 protected:
   virtual void OnPlay() {}
   virtual void OnFinish() {}
   virtual void OnStop() {}
 
-  virtual void OnUpdate(float progress) { IM_UNUSED(progress); }
+  virtual void OnUpdate(float progress) {
+    IM_UNUSED(progress);
+  }
 };
 
 struct NavigateAnimation final : Animation {
@@ -635,7 +716,9 @@ struct AnimationController {
 
   virtual ~AnimationController() {}
 
-  virtual void Draw(ImDrawList *drawList) { IM_UNUSED(drawList); }
+  virtual void Draw(ImDrawList *drawList) {
+    IM_UNUSED(drawList);
+  }
 };
 
 struct FlowAnimationController final : AnimationController {
@@ -668,20 +751,40 @@ struct EditorAction {
   virtual bool Process(const Control &control) = 0;
   virtual void Reject() {} // celled when Accept return 'Possible' and was rejected
 
-  virtual ImGuiMouseCursor GetCursor() { return ImGuiMouseCursor_Arrow; }
+  virtual ImGuiMouseCursor GetCursor() {
+    return ImGuiMouseCursor_Arrow;
+  }
 
-  virtual bool IsDragging() { return false; }
+  virtual bool IsDragging() {
+    return false;
+  }
 
   virtual void ShowMetrics() {}
 
-  virtual NavigateAction *AsNavigate() { return nullptr; }
-  virtual SizeAction *AsSize() { return nullptr; }
-  virtual DragAction *AsDrag() { return nullptr; }
-  virtual SelectAction *AsSelect() { return nullptr; }
-  virtual CreateItemAction *AsCreateItem() { return nullptr; }
-  virtual DeleteItemsAction *AsDeleteItems() { return nullptr; }
-  virtual ContextMenuAction *AsContextMenu() { return nullptr; }
-  virtual ShortcutAction *AsCutCopyPaste() { return nullptr; }
+  virtual NavigateAction *AsNavigate() {
+    return nullptr;
+  }
+  virtual SizeAction *AsSize() {
+    return nullptr;
+  }
+  virtual DragAction *AsDrag() {
+    return nullptr;
+  }
+  virtual SelectAction *AsSelect() {
+    return nullptr;
+  }
+  virtual CreateItemAction *AsCreateItem() {
+    return nullptr;
+  }
+  virtual DeleteItemsAction *AsDeleteItems() {
+    return nullptr;
+  }
+  virtual ContextMenuAction *AsContextMenu() {
+    return nullptr;
+  }
+  virtual ShortcutAction *AsCutCopyPaste() {
+    return nullptr;
+  }
 
   EditorContext *Editor;
 };
@@ -700,28 +803,42 @@ struct NavigateAction final : EditorAction {
 
   NavigateAction(EditorContext *editor, ImGuiEx::Canvas &canvas);
 
-  virtual const char *GetName() const override final { return "Navigate"; }
+  virtual const char *GetName() const override final {
+    return "Navigate";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
 
   virtual void ShowMetrics() override final;
 
-  virtual NavigateAction *AsNavigate() override final { return this; }
+  virtual NavigateAction *AsNavigate() override final {
+    return this;
+  }
 
-  void NavigateTo(const ImRect &bounds, ZoomMode zoomMode, float duration = -1.0f,
+  void NavigateTo(const ImRect &bounds,
+                  ZoomMode zoomMode,
+                  float duration = -1.0f,
                   NavigationReason reason = NavigationReason::Unknown);
   void StopNavigation();
   void FinishNavigation();
 
   bool MoveOverEdge(const ImVec2 &canvasSize);
   void StopMoveOverEdge();
-  bool IsMovingOverEdge() const { return m_MovingOverEdge; }
-  ImVec2 GetMoveScreenOffset() const { return m_MoveScreenOffset; }
+  bool IsMovingOverEdge() const {
+    return m_MovingOverEdge;
+  }
+  ImVec2 GetMoveScreenOffset() const {
+    return m_MoveScreenOffset;
+  }
 
   void SetWindow(ImVec2 position, ImVec2 size);
-  ImVec2 GetWindowScreenPos() const { return m_WindowScreenPos; };
-  ImVec2 GetWindowScreenSize() const { return m_WindowScreenSize; };
+  ImVec2 GetWindowScreenPos() const {
+    return m_WindowScreenPos;
+  };
+  ImVec2 GetWindowScreenSize() const {
+    return m_WindowScreenSize;
+  };
 
   ImGuiEx::CanvasView GetView() const;
   ImVec2 GetViewOrigin() const;
@@ -765,20 +882,30 @@ struct SizeAction final : EditorAction {
 
   SizeAction(EditorContext *editor);
 
-  virtual const char *GetName() const override final { return "Size"; }
+  virtual const char *GetName() const override final {
+    return "Size";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
 
-  virtual ImGuiMouseCursor GetCursor() override final { return m_Cursor; }
+  virtual ImGuiMouseCursor GetCursor() override final {
+    return m_Cursor;
+  }
 
   virtual void ShowMetrics() override final;
 
-  virtual SizeAction *AsSize() override final { return this; }
+  virtual SizeAction *AsSize() override final {
+    return this;
+  }
 
-  virtual bool IsDragging() override final { return m_IsActive; }
+  virtual bool IsDragging() override final {
+    return m_IsActive;
+  }
 
-  const ImRect &GetStartGroupBounds() const { return m_StartGroupBounds; }
+  const ImRect &GetStartGroupBounds() const {
+    return m_StartGroupBounds;
+  }
 
 private:
   NodeRegion GetRegion(Node *node);
@@ -801,18 +928,26 @@ struct DragAction final : EditorAction {
 
   DragAction(EditorContext *editor);
 
-  virtual const char *GetName() const override final { return "Drag"; }
+  virtual const char *GetName() const override final {
+    return "Drag";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
 
-  virtual ImGuiMouseCursor GetCursor() override final { return ImGuiMouseCursor_ResizeAll; }
+  virtual ImGuiMouseCursor GetCursor() override final {
+    return ImGuiMouseCursor_ResizeAll;
+  }
 
-  virtual bool IsDragging() override final { return m_IsActive; }
+  virtual bool IsDragging() override final {
+    return m_IsActive;
+  }
 
   virtual void ShowMetrics() override final;
 
-  virtual DragAction *AsDrag() override final { return this; }
+  virtual DragAction *AsDrag() override final {
+    return this;
+  }
 };
 
 struct SelectAction final : EditorAction {
@@ -830,16 +965,22 @@ struct SelectAction final : EditorAction {
 
   SelectAction(EditorContext *editor);
 
-  virtual const char *GetName() const override final { return "Select"; }
+  virtual const char *GetName() const override final {
+    return "Select";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
 
   virtual void ShowMetrics() override final;
 
-  virtual bool IsDragging() override final { return m_IsActive; }
+  virtual bool IsDragging() override final {
+    return m_IsActive;
+  }
 
-  virtual SelectAction *AsSelect() override final { return this; }
+  virtual SelectAction *AsSelect() override final {
+    return this;
+  }
 
   void Draw(ImDrawList *drawList);
 };
@@ -853,7 +994,9 @@ struct ContextMenuAction final : EditorAction {
 
   ContextMenuAction(EditorContext *editor);
 
-  virtual const char *GetName() const override final { return "Context Menu"; }
+  virtual const char *GetName() const override final {
+    return "Context Menu";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
@@ -861,7 +1004,9 @@ struct ContextMenuAction final : EditorAction {
 
   virtual void ShowMetrics() override final;
 
-  virtual ContextMenuAction *AsContextMenu() override final { return this; }
+  virtual ContextMenuAction *AsContextMenu() override final {
+    return this;
+  }
 
   bool ShowNodeContextMenu(NodeId *nodeId);
   bool ShowPinContextMenu(PinId *pinId);
@@ -879,7 +1024,9 @@ struct ShortcutAction final : EditorAction {
 
   ShortcutAction(EditorContext *editor);
 
-  virtual const char *GetName() const override final { return "Shortcut"; }
+  virtual const char *GetName() const override final {
+    return "Shortcut";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
@@ -887,7 +1034,9 @@ struct ShortcutAction final : EditorAction {
 
   virtual void ShowMetrics() override final;
 
-  virtual ShortcutAction *AsCutCopyPaste() override final { return this; }
+  virtual ShortcutAction *AsCutCopyPaste() override final {
+    return this;
+  }
 
   bool Begin();
   void End();
@@ -926,18 +1075,26 @@ struct CreateItemAction final : EditorAction {
 
   CreateItemAction(EditorContext *editor);
 
-  virtual const char *GetName() const override final { return "Create Item"; }
+  virtual const char *GetName() const override final {
+    return "Create Item";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
 
-  virtual ImGuiMouseCursor GetCursor() override final { return ImGuiMouseCursor_Arrow; }
+  virtual ImGuiMouseCursor GetCursor() override final {
+    return ImGuiMouseCursor_Arrow;
+  }
 
   virtual void ShowMetrics() override final;
 
-  virtual bool IsDragging() override final { return m_IsActive; }
+  virtual bool IsDragging() override final {
+    return m_IsActive;
+  }
 
-  virtual CreateItemAction *AsCreateItem() override final { return this; }
+  virtual CreateItemAction *AsCreateItem() override final {
+    return this;
+  }
 
   void SetStyle(ImU32 color, float thickness);
 
@@ -966,14 +1123,18 @@ struct DeleteItemsAction final : EditorAction {
 
   DeleteItemsAction(EditorContext *editor);
 
-  virtual const char *GetName() const override final { return "Delete Items"; }
+  virtual const char *GetName() const override final {
+    return "Delete Items";
+  }
 
   virtual AcceptResult Accept(const Control &control) override final;
   virtual bool Process(const Control &control) override final;
 
   virtual void ShowMetrics() override final;
 
-  virtual DeleteItemsAction *AsDeleteItems() override final { return this; }
+  virtual DeleteItemsAction *AsDeleteItems() override final {
+    return this;
+  }
 
   bool Add(Object *object);
 
@@ -1121,28 +1282,52 @@ struct EditorContext {
   EditorContext(const ax::NodeEditor::Config *config = nullptr);
   ~EditorContext();
 
-  const Config &GetConfig() const { return m_Config; }
+  const Config &GetConfig() const {
+    return m_Config;
+  }
 
-  Style &GetStyle() { return m_Style; }
+  Style &GetStyle() {
+    return m_Style;
+  }
 
   void Begin(const char *id, const ImVec2 &size = ImVec2(0, 0));
   void End();
 
   bool DoLink(LinkId id, PinId startPinId, PinId endPinId, ImU32 color, float thickness);
 
-  NodeBuilder &GetNodeBuilder() { return m_NodeBuilder; }
-  HintBuilder &GetHintBuilder() { return m_HintBuilder; }
+  NodeBuilder &GetNodeBuilder() {
+    return m_NodeBuilder;
+  }
+  HintBuilder &GetHintBuilder() {
+    return m_HintBuilder;
+  }
 
-  EditorAction *GetCurrentAction() { return m_CurrentAction; }
+  EditorAction *GetCurrentAction() {
+    return m_CurrentAction;
+  }
 
-  CreateItemAction &GetItemCreator() { return m_CreateItemAction; }
-  DeleteItemsAction &GetItemDeleter() { return m_DeleteItemsAction; }
-  ContextMenuAction &GetContextMenu() { return m_ContextMenuAction; }
-  ShortcutAction &GetShortcut() { return m_ShortcutAction; }
+  CreateItemAction &GetItemCreator() {
+    return m_CreateItemAction;
+  }
+  DeleteItemsAction &GetItemDeleter() {
+    return m_DeleteItemsAction;
+  }
+  ContextMenuAction &GetContextMenu() {
+    return m_ContextMenuAction;
+  }
+  ShortcutAction &GetShortcut() {
+    return m_ShortcutAction;
+  }
 
-  const ImGuiEx::CanvasView &GetView() const { return m_Canvas.View(); }
-  const ImRect &GetViewRect() const { return m_Canvas.ViewRect(); }
-  const ImRect &GetRect() const { return m_Canvas.Rect(); }
+  const ImGuiEx::CanvasView &GetView() const {
+    return m_Canvas.View();
+  }
+  const ImRect &GetViewRect() const {
+    return m_Canvas.ViewRect();
+  }
+  const ImRect &GetRect() const {
+    return m_Canvas.Rect();
+  }
 
   void SetNodePosition(NodeId nodeId, const ImVec2 &screenPosition);
   void SetGroupSize(NodeId nodeId, const ImVec2 &size);
@@ -1167,7 +1352,9 @@ struct EditorContext {
   bool IsAnyNodeSelected();
   bool IsAnyLinkSelected();
   bool HasSelectionChanged();
-  uint64_t GetSelectionId() const { return m_SelectionId; }
+  uint64_t GetSelectionId() const {
+    return m_SelectionId;
+  }
 
   Node *FindNodeAt(const ImVec2 &p);
   void FindNodesInRect(const ImRect &r, vector<Node *> &result, bool append = false, bool includeIntersecting = true);
@@ -1183,8 +1370,12 @@ struct EditorContext {
 
   bool PinHadAnyLinks(PinId pinId);
 
-  ImVec2 ToCanvas(const ImVec2 &point) const { return m_Canvas.ToLocal(point); }
-  ImVec2 ToScreen(const ImVec2 &point) const { return m_Canvas.FromLocal(point); }
+  ImVec2 ToCanvas(const ImVec2 &point) const {
+    return m_Canvas.ToLocal(point);
+  }
+  ImVec2 ToScreen(const ImVec2 &point) const {
+    return m_Canvas.FromLocal(point);
+  }
 
   void NotifyLinkDeleted(Link *link);
 
@@ -1245,8 +1436,12 @@ struct EditorContext {
     return bounds;
   }
 
-  ImRect GetSelectionBounds() { return GetBounds(m_SelectedObjects); }
-  ImRect GetContentBounds() { return GetBounds(m_Nodes); }
+  ImRect GetSelectionBounds() {
+    return GetBounds(m_SelectedObjects);
+  }
+  ImRect GetContentBounds() {
+    return GetBounds(m_Nodes);
+  }
 
   ImU32 GetColor(StyleColor colorIndex) const;
   ImU32 GetColor(StyleColor colorIndex, float alpha) const;
@@ -1268,16 +1463,36 @@ struct EditorContext {
   void EnableShortcuts(bool enable);
   bool AreShortcutsEnabled();
 
-  NodeId GetHoveredNode() const { return m_HoveredNode; }
-  PinId GetHoveredPin() const { return m_HoveredPin; }
-  LinkId GetHoveredLink() const { return m_HoveredLink; }
-  NodeId GetDoubleClickedNode() const { return m_DoubleClickedNode; }
-  PinId GetDoubleClickedPin() const { return m_DoubleClickedPin; }
-  LinkId GetDoubleClickedLink() const { return m_DoubleClickedLink; }
-  bool IsBackgroundClicked() const { return m_BackgroundClickButtonIndex >= 0; }
-  bool IsBackgroundDoubleClicked() const { return m_BackgroundDoubleClickButtonIndex >= 0; }
-  ImGuiMouseButton GetBackgroundClickButtonIndex() const { return m_BackgroundClickButtonIndex; }
-  ImGuiMouseButton GetBackgroundDoubleClickButtonIndex() const { return m_BackgroundDoubleClickButtonIndex; }
+  NodeId GetHoveredNode() const {
+    return m_HoveredNode;
+  }
+  PinId GetHoveredPin() const {
+    return m_HoveredPin;
+  }
+  LinkId GetHoveredLink() const {
+    return m_HoveredLink;
+  }
+  NodeId GetDoubleClickedNode() const {
+    return m_DoubleClickedNode;
+  }
+  PinId GetDoubleClickedPin() const {
+    return m_DoubleClickedPin;
+  }
+  LinkId GetDoubleClickedLink() const {
+    return m_DoubleClickedLink;
+  }
+  bool IsBackgroundClicked() const {
+    return m_BackgroundClickButtonIndex >= 0;
+  }
+  bool IsBackgroundDoubleClicked() const {
+    return m_BackgroundDoubleClickButtonIndex >= 0;
+  }
+  ImGuiMouseButton GetBackgroundClickButtonIndex() const {
+    return m_BackgroundClickButtonIndex;
+  }
+  ImGuiMouseButton GetBackgroundDoubleClickButtonIndex() const {
+    return m_BackgroundDoubleClickButtonIndex;
+  }
 
   float AlignPointToGrid(float p) const {
     if (!ImGui::GetIO().KeyAlt)
@@ -1286,9 +1501,13 @@ struct EditorContext {
       return p;
   }
 
-  ImVec2 AlignPointToGrid(const ImVec2 &p) const { return ImVec2(AlignPointToGrid(p.x), AlignPointToGrid(p.y)); }
+  ImVec2 AlignPointToGrid(const ImVec2 &p) const {
+    return ImVec2(AlignPointToGrid(p.x), AlignPointToGrid(p.y));
+  }
 
-  ImDrawList *GetDrawList() { return m_DrawList; }
+  ImDrawList *GetDrawList() {
+    return m_DrawList;
+  }
 
 private:
   void LoadSettings();

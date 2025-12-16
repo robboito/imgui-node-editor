@@ -69,7 +69,9 @@ struct CanvasView {
   CanvasView() = default;
   CanvasView(const ImVec2 &origin, float scale) : Origin(origin), Scale(scale), InvScale(scale ? 1.0f / scale : 0.0f) {}
 
-  void Set(const ImVec2 &origin, float scale) { *this = CanvasView(origin, scale); }
+  void Set(const ImVec2 &origin, float scale) {
+    *this = CanvasView(origin, scale);
+  }
 };
 
 // Canvas widget represent view over infinite plane.
@@ -167,30 +169,42 @@ struct Canvas {
   //
   // Note:
   //     Rect is valid after call to Begin().
-  const ImRect &Rect() const { return m_WidgetRect; }
+  const ImRect &Rect() const {
+    return m_WidgetRect;
+  }
 
   // Returns visible region on canvas plane (in canvas plane coordinates).
-  const ImRect &ViewRect() const { return m_ViewRect; }
+  const ImRect &ViewRect() const {
+    return m_ViewRect;
+  }
 
   // Calculates visible region for view.
   IMGUIEX_CANVAS_API ImRect CalcViewRect(const CanvasView &view) const;
 
   // Returns current view.
-  const CanvasView &View() const { return m_View; }
+  const CanvasView &View() const {
+    return m_View;
+  }
 
   // Returns origin of the view.
   //
   // Origin is an offset of infinite plane origin from top left
   // corner of the canvas.
-  const ImVec2 &ViewOrigin() const { return m_View.Origin; }
+  const ImVec2 &ViewOrigin() const {
+    return m_View.Origin;
+  }
 
   // Returns scale of the view.
-  float ViewScale() const { return m_View.Scale; }
+  float ViewScale() const {
+    return m_View.Scale;
+  }
 
   // Returns true if canvas is suspended.
   //
   // See: Suspend()/Resume()
-  bool IsSuspended() const { return m_SuspendCounter > 0; }
+  bool IsSuspended() const {
+    return m_SuspendCounter > 0;
+  }
 
 private:
 #define IMGUI_EX_CANVAS_DEFERED() 0

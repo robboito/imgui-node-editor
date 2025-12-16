@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// VERSION 0.9.1
+// VERSION 0.9.4
 //
 // LICENSE
 //   This software is dual-licensed to the public domain and under the following
@@ -69,8 +69,8 @@ inline SaveReasonFlags operator&(SaveReasonFlags lhs, SaveReasonFlags rhs) {
 using ConfigSaveSettings = bool (*)(const char *data, size_t size, SaveReasonFlags reason, void *userPointer);
 using ConfigLoadSettings = size_t (*)(char *data, void *userPointer);
 
-using ConfigSaveNodeSettings = bool (*)(NodeId nodeId, const char *data, size_t size, SaveReasonFlags reason,
-                                        void *userPointer);
+using ConfigSaveNodeSettings =
+    bool (*)(NodeId nodeId, const char *data, size_t size, SaveReasonFlags reason, void *userPointer);
 using ConfigLoadNodeSettings = size_t (*)(NodeId nodeId, char *data, void *userPointer);
 
 using ConfigSession = void (*)(void *userPointer);
@@ -303,8 +303,8 @@ IMGUI_NODE_EDITOR_API void EndGroupHint();
 // TODO: Add a way to manage node background channels
 IMGUI_NODE_EDITOR_API ImDrawList *GetNodeBackgroundDrawList(NodeId nodeId);
 
-IMGUI_NODE_EDITOR_API bool Link(LinkId id, PinId startPinId, PinId endPinId, const ImVec4 &color = ImVec4(1, 1, 1, 1),
-                                float thickness = 1.0f);
+IMGUI_NODE_EDITOR_API bool
+Link(LinkId id, PinId startPinId, PinId endPinId, const ImVec4 &color = ImVec4(1, 1, 1, 1), float thickness = 1.0f);
 
 IMGUI_NODE_EDITOR_API void Flow(LinkId linkId, FlowDirection direction = FlowDirection::Forward);
 
@@ -399,7 +399,8 @@ IMGUI_NODE_EDITOR_API bool IsBackgroundDoubleClicked();
 IMGUI_NODE_EDITOR_API ImGuiMouseButton GetBackgroundClickButtonIndex();       // -1 if none
 IMGUI_NODE_EDITOR_API ImGuiMouseButton GetBackgroundDoubleClickButtonIndex(); // -1 if none
 
-IMGUI_NODE_EDITOR_API bool GetLinkPins(LinkId linkId, PinId *startPinId,
+IMGUI_NODE_EDITOR_API bool GetLinkPins(LinkId linkId,
+                                       PinId *startPinId,
                                        PinId *endPinId); // pass nullptr if particular pin do not interest you
 
 IMGUI_NODE_EDITOR_API bool PinHadAnyLinks(PinId pinId);
@@ -427,9 +428,13 @@ template <typename T, typename Tag> struct SafeType {
 
   SafeType &operator=(const SafeType &) = default;
 
-  explicit operator T() const { return Get(); }
+  explicit operator T() const {
+    return Get();
+  }
 
-  T Get() const { return m_Value; }
+  T Get() const {
+    return m_Value;
+  }
 
 private:
   T m_Value;
@@ -443,9 +448,13 @@ template <typename Tag> struct SafePointerType : SafeType<uintptr_t, Tag> {
   SafePointerType() : SafePointerType(Invalid) {}
 
   template <typename T = void> explicit SafePointerType(T *ptr) : SafePointerType(reinterpret_cast<uintptr_t>(ptr)) {}
-  template <typename T = void> T *AsPointer() const { return reinterpret_cast<T *>(this->Get()); }
+  template <typename T = void> T *AsPointer() const {
+    return reinterpret_cast<T *>(this->Get());
+  }
 
-  explicit operator bool() const { return *this != Invalid; }
+  explicit operator bool() const {
+    return *this != Invalid;
+  }
 };
 
 template <typename Tag> const Tag SafePointerType<Tag>::Invalid = {0};

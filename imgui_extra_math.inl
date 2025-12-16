@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// VERSION 0.9.1
+// VERSION 0.9.4
 //
 // LICENSE
 //   This software is dual-licensed to the public domain and under the following
@@ -18,28 +18,46 @@
 
 //------------------------------------------------------------------------------
 #if IMGUI_VERSION_NUM < 19002
-inline bool operator==(const ImVec2 &lhs, const ImVec2 &rhs) { return lhs.x == rhs.x && lhs.y == rhs.y; }
+inline bool operator==(const ImVec2 &lhs, const ImVec2 &rhs) {
+  return lhs.x == rhs.x && lhs.y == rhs.y;
+}
 
-inline bool operator!=(const ImVec2 &lhs, const ImVec2 &rhs) { return lhs.x != rhs.x || lhs.y != rhs.y; }
+inline bool operator!=(const ImVec2 &lhs, const ImVec2 &rhs) {
+  return lhs.x != rhs.x || lhs.y != rhs.y;
+}
 #endif
 
-inline ImVec2 operator*(const float lhs, const ImVec2 &rhs) { return ImVec2(lhs * rhs.x, lhs * rhs.y); }
+inline ImVec2 operator*(const float lhs, const ImVec2 &rhs) {
+  return ImVec2(lhs * rhs.x, lhs * rhs.y);
+}
 
 #if IMGUI_VERSION_NUM < 18955
-inline ImVec2 operator-(const ImVec2 &lhs) { return ImVec2(-lhs.x, -lhs.y); }
+inline ImVec2 operator-(const ImVec2 &lhs) {
+  return ImVec2(-lhs.x, -lhs.y);
+}
 #endif
 
 //------------------------------------------------------------------------------
-inline float ImLength(float v) { return v; }
+inline float ImLength(float v) {
+  return v;
+}
 
-inline float ImLength(const ImVec2 &v) { return ImSqrt(ImLengthSqr(v)); }
+inline float ImLength(const ImVec2 &v) {
+  return ImSqrt(ImLengthSqr(v));
+}
 
-inline float ImLengthSqr(float v) { return v * v; }
+inline float ImLengthSqr(float v) {
+  return v * v;
+}
 
-inline ImVec2 ImNormalized(const ImVec2 &v) { return v * ImInvLength(v, 0.0f); }
+inline ImVec2 ImNormalized(const ImVec2 &v) {
+  return v * ImInvLength(v, 0.0f);
+}
 
 //------------------------------------------------------------------------------
-inline bool ImRect_IsEmpty(const ImRect &rect) { return rect.Min.x >= rect.Max.x || rect.Min.y >= rect.Max.y; }
+inline bool ImRect_IsEmpty(const ImRect &rect) {
+  return rect.Min.x >= rect.Max.x || rect.Min.y >= rect.Max.y;
+}
 
 inline ImVec2 ImRect_ClosestPoint(const ImRect &rect, const ImVec2 &p, bool snap_to_edge) {
   if (!snap_to_edge && rect.Contains(p))

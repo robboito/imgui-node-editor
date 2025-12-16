@@ -1,5 +1,7 @@
 v0.9.4 (WIP):
 
+    NEW: Zig: Add zig for building the library
+
     NEW: Editor: Add smooth zoom (#266)
 
     BUGFIX: Canvas: Remember index of first command buffer to not miss updating any used (#260)

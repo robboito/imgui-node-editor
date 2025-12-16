@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// VERSION 0.9.1
+// VERSION 0.9.4
 //
 // LICENSE
 //   This software is dual-licensed to the public domain and under the following
@@ -48,13 +48,21 @@ namespace Detail {
 DECLARE_KEY_TESTER(ImGuiKey_F);
 DECLARE_KEY_TESTER(ImGuiKey_D);
 
-static inline int GetKeyIndexForF() { return KeyTester_ImGuiKey_F::Get<ImGuiKey_>(nullptr); }
+static inline int GetKeyIndexForF() {
+  return KeyTester_ImGuiKey_F::Get<ImGuiKey_>(nullptr);
+}
 
-static inline int GetKeyIndexForD() { return KeyTester_ImGuiKey_D::Get<ImGuiKey_>(nullptr); }
+static inline int GetKeyIndexForD() {
+  return KeyTester_ImGuiKey_D::Get<ImGuiKey_>(nullptr);
+}
 #else
-static inline ImGuiKey GetKeyIndexForF() { return ImGuiKey_F; }
+static inline ImGuiKey GetKeyIndexForF() {
+  return ImGuiKey_F;
+}
 
-static inline ImGuiKey GetKeyIndexForD() { return ImGuiKey_D; }
+static inline ImGuiKey GetKeyIndexForD() {
+  return ImGuiKey_D;
+}
 #endif
 
 } // namespace Detail
@@ -309,8 +317,8 @@ static void ImDrawList_SwapSplitter(ImDrawList *drawList, ImDrawListSplitter &sp
 //         drawList->ChannelsSetCurrent(lastCurrentChannel);
 // }
 
-static void ImDrawList_PathBezierOffset(ImDrawList *drawList, float offset, const ImVec2 &p0, const ImVec2 &p1,
-                                        const ImVec2 &p2, const ImVec2 &p3) {
+static void ImDrawList_PathBezierOffset(
+    ImDrawList *drawList, float offset, const ImVec2 &p0, const ImVec2 &p1, const ImVec2 &p2, const ImVec2 &p3) {
   using namespace ed;
 
   auto acceptPoint = [drawList, offset](const ImCubicBezierSubdivideSample &r) {
@@ -438,10 +446,18 @@ strokeWidth);
 }
 */
 
-static void ImDrawList_AddBezierWithArrows(ImDrawList *drawList, const ImCubicBezierPoints &curve, float thickness,
-                                           float startArrowSize, float startArrowWidth, float endArrowSize,
-                                           float endArrowWidth, bool fill, ImU32 color, float strokeThickness,
-                                           const ImVec2 *startDirHint = nullptr, const ImVec2 *endDirHint = nullptr) {
+static void ImDrawList_AddBezierWithArrows(ImDrawList *drawList,
+                                           const ImCubicBezierPoints &curve,
+                                           float thickness,
+                                           float startArrowSize,
+                                           float startArrowWidth,
+                                           float endArrowSize,
+                                           float endArrowWidth,
+                                           bool fill,
+                                           ImU32 color,
+                                           float strokeThickness,
+                                           const ImVec2 *startDirHint = nullptr,
+                                           const ImVec2 *endDirHint = nullptr) {
   using namespace ax;
 
   if ((color >> 24) == 0)
@@ -586,7 +602,9 @@ void ed::Node::UpdateDrag(const ImVec2 &offset) {
   m_Bounds.Max = m_Bounds.Min + size;
 }
 
-bool ed::Node::EndDrag() { return m_Bounds.Min != m_DragStart; }
+bool ed::Node::EndDrag() {
+  return m_Bounds.Min != m_DragStart;
+}
 
 void ed::Node::Draw(ImDrawList *drawList, DrawFlags flags) {
   if (flags == Detail::Object::None) {
@@ -1510,7 +1528,9 @@ float ed::EditorContext::GetNodeZPosition(NodeId nodeId) {
   return node->m_ZPosition;
 }
 
-void ed::EditorContext::MarkNodeToRestoreState(Node *node) { node->m_RestoreState = true; }
+void ed::EditorContext::MarkNodeToRestoreState(Node *node) {
+  node->m_RestoreState = true;
+}
 
 void ed::EditorContext::UpdateNodeState(Node *node) {
   bool tryLoadState = node->m_RestoreState;
@@ -1590,7 +1610,9 @@ bool ed::EditorContext::IsSelected(Object *object) {
   // object) != m_SelectedObjects.end();
 }
 
-const ed::vector<ed::Object *> &ed::EditorContext::GetSelectedObjects() { return m_SelectedObjects; }
+const ed::vector<ed::Object *> &ed::EditorContext::GetSelectedObjects() {
+  return m_SelectedObjects;
+}
 
 bool ed::EditorContext::IsAnyNodeSelected() {
   for (auto object : m_SelectedObjects)
@@ -1608,7 +1630,9 @@ bool ed::EditorContext::IsAnyLinkSelected() {
   return false;
 }
 
-bool ed::EditorContext::HasSelectionChanged() { return m_LastSelectedObjects != m_SelectedObjects; }
+bool ed::EditorContext::HasSelectionChanged() {
+  return m_LastSelectedObjects != m_SelectedObjects;
+}
 
 ed::Node *ed::EditorContext::FindNodeAt(const ImVec2 &p) {
   for (auto node : m_Nodes)
@@ -1618,7 +1642,9 @@ ed::Node *ed::EditorContext::FindNodeAt(const ImVec2 &p) {
   return nullptr;
 }
 
-void ed::EditorContext::FindNodesInRect(const ImRect &r, vector<Node *> &result, bool append,
+void ed::EditorContext::FindNodesInRect(const ImRect &r,
+                                        vector<Node *> &result,
+                                        bool append,
                                         bool includeIntersecting) {
   if (!append)
     result.resize(0);
@@ -1743,15 +1769,25 @@ void ed::EditorContext::Resume(SuspendFlags flags) {
   m_DrawList->ChannelsSetCurrent(lastChannel);
 }
 
-bool ed::EditorContext::IsSuspended() { return m_Canvas.IsSuspended(); }
+bool ed::EditorContext::IsSuspended() {
+  return m_Canvas.IsSuspended();
+}
 
-bool ed::EditorContext::IsFocused() { return m_IsFocused; }
+bool ed::EditorContext::IsFocused() {
+  return m_IsFocused;
+}
 
-bool ed::EditorContext::IsHovered() const { return m_IsHovered; }
+bool ed::EditorContext::IsHovered() const {
+  return m_IsHovered;
+}
 
-bool ed::EditorContext::IsHoveredWithoutOverlapp() const { return m_IsHoveredWithoutOverlapp; }
+bool ed::EditorContext::IsHoveredWithoutOverlapp() const {
+  return m_IsHoveredWithoutOverlapp;
+}
 
-bool ed::EditorContext::CanAcceptUserInput() const { return m_IsFocused && m_IsHovered; }
+bool ed::EditorContext::CanAcceptUserInput() const {
+  return m_IsFocused && m_IsHovered;
+}
 
 int ed::EditorContext::CountLiveNodes() const {
   return (int)std::count_if(m_Nodes.begin(), m_Nodes.end(), [](const Node *node) { return node->m_IsLive; });
@@ -1840,11 +1876,17 @@ template <typename C, typename Id> static inline auto FindItemIn(C &container, I
     return static_cast<decltype(it->m_Object)>(nullptr);
 }
 
-ed::Node *ed::EditorContext::FindNode(NodeId id) { return FindItemInLinear(m_Nodes, id); }
+ed::Node *ed::EditorContext::FindNode(NodeId id) {
+  return FindItemInLinear(m_Nodes, id);
+}
 
-ed::Pin *ed::EditorContext::FindPin(PinId id) { return FindItemIn(m_Pins, id); }
+ed::Pin *ed::EditorContext::FindPin(PinId id) {
+  return FindItemIn(m_Pins, id);
+}
 
-ed::Link *ed::EditorContext::FindLink(LinkId id) { return FindItemIn(m_Links, id); }
+ed::Link *ed::EditorContext::FindLink(LinkId id) {
+  return FindItemIn(m_Links, id);
+}
 
 ed::Object *ed::EditorContext::FindObject(ObjectId id) {
   if (id.IsNodeId())
@@ -1920,9 +1962,13 @@ void ed::EditorContext::SaveSettings() {
   m_Config.EndSave();
 }
 
-void ed::EditorContext::MakeDirty(SaveReasonFlags reason) { m_Settings.MakeDirty(reason); }
+void ed::EditorContext::MakeDirty(SaveReasonFlags reason) {
+  m_Settings.MakeDirty(reason);
+}
 
-void ed::EditorContext::MakeDirty(SaveReasonFlags reason, Node *node) { m_Settings.MakeDirty(reason, node); }
+void ed::EditorContext::MakeDirty(SaveReasonFlags reason, Node *node) {
+  m_Settings.MakeDirty(reason, node);
+}
 
 ed::Link *ed::EditorContext::FindLinkAt(const ImVec2 &p) {
   for (auto &link : m_Links)
@@ -1932,7 +1978,9 @@ ed::Link *ed::EditorContext::FindLinkAt(const ImVec2 &p) {
   return nullptr;
 }
 
-ImU32 ed::EditorContext::GetColor(StyleColor colorIndex) const { return ImColor(m_Style.Colors[colorIndex]); }
+ImU32 ed::EditorContext::GetColor(StyleColor colorIndex) const {
+  return ImColor(m_Style.Colors[colorIndex]);
+}
 
 ImU32 ed::EditorContext::GetColor(StyleColor colorIndex, float alpha) const {
   auto color = m_Style.Colors[colorIndex];
@@ -1957,7 +2005,9 @@ int ed::EditorContext::GetNodeIds(NodeId *nodes, int size) const {
   return result;
 }
 
-void ed::EditorContext::RegisterAnimation(Animation *animation) { m_LiveAnimations.push_back(animation); }
+void ed::EditorContext::RegisterAnimation(Animation *animation) {
+  m_LiveAnimations.push_back(animation);
+}
 
 void ed::EditorContext::UnregisterAnimation(Animation *animation) {
   auto it = std::find(m_LiveAnimations.begin(), m_LiveAnimations.end(), animation);
@@ -1977,7 +2027,9 @@ void ed::EditorContext::UpdateAnimations() {
   }
 }
 
-void ed::EditorContext::Flow(Link *link, FlowDirection direction) { m_FlowAnimationController.Flow(link, direction); }
+void ed::EditorContext::Flow(Link *link, FlowDirection direction) {
+  m_FlowAnimationController.Flow(link, direction);
+}
 
 void ed::EditorContext::SetUserContext(bool globalSpace) {
   const auto mousePos = ImGui::GetMousePos();
@@ -2000,9 +2052,13 @@ void ed::EditorContext::SetUserContext(bool globalSpace) {
   // 255));
 }
 
-void ed::EditorContext::EnableShortcuts(bool enable) { m_ShortcutsEnabled = enable; }
+void ed::EditorContext::EnableShortcuts(bool enable) {
+  m_ShortcutsEnabled = enable;
+}
 
-bool ed::EditorContext::AreShortcutsEnabled() { return m_ShortcutsEnabled; }
+bool ed::EditorContext::AreShortcutsEnabled() {
+  return m_ShortcutsEnabled;
+}
 
 ed::Control ed::EditorContext::BuildControl(bool allowOffscreen) {
   m_IsHovered = false;
@@ -2576,7 +2632,9 @@ bool ed::Settings::Parse(const std::string &string, Settings &settings) {
 //------------------------------------------------------------------------------
 ed::Animation::Animation(EditorContext *editor) : Editor(editor), m_State(Stopped), m_Time(0.0f), m_Duration(0.0f) {}
 
-ed::Animation::~Animation() { Stop(); }
+ed::Animation::~Animation() {
+  Stop();
+}
 
 void ed::Animation::Play(float duration) {
   if (IsPlaying())
@@ -2664,7 +2722,9 @@ void ed::NavigateAnimation::OnUpdate(float progress) {
   Action.SetViewRect(current);
 }
 
-void ed::NavigateAnimation::OnStop() { Editor->MakeDirty(SaveReasonFlags::Navigation); }
+void ed::NavigateAnimation::OnStop() {
+  Editor->MakeDirty(SaveReasonFlags::Navigation);
+}
 
 void ed::NavigateAnimation::OnFinish() {
   Action.SetViewRect(m_Target);
@@ -2729,7 +2789,9 @@ void ed::FlowAnimation::Draw(ImDrawList *drawList) {
   }
 }
 
-bool ed::FlowAnimation::IsLinkValid() const { return m_Link && m_Link->m_IsLive; }
+bool ed::FlowAnimation::IsLinkValid() const {
+  return m_Link && m_Link->m_IsLive;
+}
 
 bool ed::FlowAnimation::IsPathValid() const {
   return m_Path.size() > 1 && m_PathLength > 0.0f && m_Link->m_Start == m_LastStart && m_Link->m_End == m_LastEnd;
@@ -2785,7 +2847,9 @@ void ed::FlowAnimation::OnUpdate(float progress) {
   m_Offset += m_Speed * ImGui::GetIO().DeltaTime;
 }
 
-void ed::FlowAnimation::OnStop() { Controller->Release(this); }
+void ed::FlowAnimation::OnStop() {
+  Controller->Release(this);
+}
 
 //------------------------------------------------------------------------------
 //
@@ -2848,7 +2912,9 @@ ed::FlowAnimation *ed::FlowAnimationController::GetOrCreate(Link *link) {
   return animation;
 }
 
-void ed::FlowAnimationController::Release(FlowAnimation *animation) { IM_UNUSED(animation); }
+void ed::FlowAnimationController::Release(FlowAnimation *animation) {
+  IM_UNUSED(animation);
+}
 
 //------------------------------------------------------------------------------
 //
@@ -3064,9 +3130,13 @@ void ed::NavigateAction::NavigateTo(const ImRect &target, float duration, Naviga
   m_Animation.NavigateTo(target, duration);
 }
 
-void ed::NavigateAction::StopNavigation() { m_Animation.Stop(); }
+void ed::NavigateAction::StopNavigation() {
+  m_Animation.Stop();
+}
 
-void ed::NavigateAction::FinishNavigation() { m_Animation.Finish(); }
+void ed::NavigateAction::FinishNavigation() {
+  m_Animation.Finish();
+}
 
 bool ed::NavigateAction::MoveOverEdge(const ImVec2 &canvasSize) {
   // Don't interrupt non-edge animations
@@ -3117,11 +3187,17 @@ void ed::NavigateAction::SetWindow(ImVec2 position, ImVec2 size) {
   m_WindowScreenSize = size;
 }
 
-ImGuiEx::CanvasView ed::NavigateAction::GetView() const { return ImGuiEx::CanvasView(-m_Scroll, m_Zoom); }
+ImGuiEx::CanvasView ed::NavigateAction::GetView() const {
+  return ImGuiEx::CanvasView(-m_Scroll, m_Zoom);
+}
 
-ImVec2 ed::NavigateAction::GetViewOrigin() const { return -m_Scroll; }
+ImVec2 ed::NavigateAction::GetViewOrigin() const {
+  return -m_Scroll;
+}
 
-float ed::NavigateAction::GetViewScale() const { return m_Zoom; }
+float ed::NavigateAction::GetViewScale() const {
+  return m_Zoom;
+}
 
 void ed::NavigateAction::SetViewRect(const ImRect &rect) {
   auto view = m_Canvas.CalcCenterView(rect);
@@ -3129,7 +3205,9 @@ void ed::NavigateAction::SetViewRect(const ImRect &rect) {
   m_Zoom = view.Scale;
 }
 
-ImRect ed::NavigateAction::GetViewRect() const { return m_Canvas.CalcViewRect(GetView()); }
+ImRect ed::NavigateAction::GetViewRect() const {
+  return m_Canvas.CalcViewRect(GetView());
+}
 
 float ed::NavigateAction::GetNextZoom(float steps) {
   if (this->Editor->GetConfig().EnableSmoothZoom) {
@@ -3335,7 +3413,9 @@ void ed::SizeAction::ShowMetrics() {
   }
 }
 
-ed::NodeRegion ed::SizeAction::GetRegion(Node *node) { return node->GetRegion(ImGui::GetMousePos()); }
+ed::NodeRegion ed::SizeAction::GetRegion(Node *node) {
+  return node->GetRegion(ImGui::GetMousePos());
+}
 
 ImGuiMouseCursor ed::SizeAction::ChooseCursor(NodeRegion region) {
   switch (region) {
@@ -4757,7 +4837,9 @@ void ed::NodeBuilder::Group(const ImVec2 &size) {
   m_GroupBounds.Floor();
 }
 
-ImDrawList *ed::NodeBuilder::GetUserBackgroundDrawList() const { return GetUserBackgroundDrawList(m_CurrentNode); }
+ImDrawList *ed::NodeBuilder::GetUserBackgroundDrawList() const {
+  return GetUserBackgroundDrawList(m_CurrentNode);
+}
 
 ImDrawList *ed::NodeBuilder::GetUserBackgroundDrawList(Node *node) const {
   if (node && node->m_IsLive) {
@@ -5136,44 +5218,72 @@ extern "C" {
 ax::NodeEditor::EditorContext *node_editor_CreateEditor(ax::NodeEditor::Config *cfg) {
   return ax::NodeEditor::CreateEditor(cfg);
 }
-void node_editor_DestroyEditor(ax::NodeEditor::EditorContext *editor) { return ax::NodeEditor::DestroyEditor(editor); }
+void node_editor_DestroyEditor(ax::NodeEditor::EditorContext *editor) {
+  return ax::NodeEditor::DestroyEditor(editor);
+}
 
 void node_editor_SetCurrentEditor(ax::NodeEditor::EditorContext *editor) {
   return ax::NodeEditor::SetCurrentEditor(editor);
 }
 
-void node_editor_Begin(const char *id, const float size[2]) { ax::NodeEditor::Begin(id, ImVec2(size[0], size[1])); }
+void node_editor_Begin(const char *id, const float size[2]) {
+  ax::NodeEditor::Begin(id, ImVec2(size[0], size[1]));
+}
 
-void node_editor_End() { ax::NodeEditor::End(); }
+void node_editor_End() {
+  ax::NodeEditor::End();
+}
 
-bool node_editor_ShowBackgroundContextMenu() { return ax::NodeEditor::ShowBackgroundContextMenu(); }
+bool node_editor_ShowBackgroundContextMenu() {
+  return ax::NodeEditor::ShowBackgroundContextMenu();
+}
 
-bool node_editor_ShowNodeContextMenu(ax::NodeEditor::NodeId *id) { return ax::NodeEditor::ShowNodeContextMenu(id); }
+bool node_editor_ShowNodeContextMenu(ax::NodeEditor::NodeId *id) {
+  return ax::NodeEditor::ShowNodeContextMenu(id);
+}
 
-bool node_editor_ShowLinkContextMenu(ax::NodeEditor::LinkId *id) { return ax::NodeEditor::ShowLinkContextMenu(id); }
+bool node_editor_ShowLinkContextMenu(ax::NodeEditor::LinkId *id) {
+  return ax::NodeEditor::ShowLinkContextMenu(id);
+}
 
-bool node_editor_ShowPinContextMenu(ax::NodeEditor::PinId *id) { return ax::NodeEditor::ShowPinContextMenu(id); }
+bool node_editor_ShowPinContextMenu(ax::NodeEditor::PinId *id) {
+  return ax::NodeEditor::ShowPinContextMenu(id);
+}
 
-void node_editor_Suspend() { ax::NodeEditor::Suspend(); }
+void node_editor_Suspend() {
+  ax::NodeEditor::Suspend();
+}
 
-void node_editor_Resume() { ax::NodeEditor::Resume(); }
+void node_editor_Resume() {
+  ax::NodeEditor::Resume();
+}
 
-void node_editor_NavigateToContent(float duration) { ax::NodeEditor::NavigateToContent(duration); }
+void node_editor_NavigateToContent(float duration) {
+  ax::NodeEditor::NavigateToContent(duration);
+}
 
 void node_editor_NavigateToSelection(bool zoomIn, float duration) {
   ax::NodeEditor::NavigateToSelection(zoomIn, duration);
 }
 
-void node_editor_SelectNode(ax::NodeEditor::NodeId nodeId, bool append) { ax::NodeEditor::SelectNode(nodeId, append); }
+void node_editor_SelectNode(ax::NodeEditor::NodeId nodeId, bool append) {
+  ax::NodeEditor::SelectNode(nodeId, append);
+}
 
-void node_editor_SelectLink(ax::NodeEditor::LinkId linkId, bool append) { ax::NodeEditor::SelectLink(linkId, append); }
+void node_editor_SelectLink(ax::NodeEditor::LinkId linkId, bool append) {
+  ax::NodeEditor::SelectLink(linkId, append);
+}
 
 //
 // Node
 //
-void node_editor_BeginNode(ax::NodeEditor::NodeId id) { ax::NodeEditor::BeginNode(id); }
+void node_editor_BeginNode(ax::NodeEditor::NodeId id) {
+  ax::NodeEditor::BeginNode(id);
+}
 
-void node_editor_EndNode() { ax::NodeEditor::EndNode(); }
+void node_editor_EndNode() {
+  ax::NodeEditor::EndNode();
+}
 
 void node_editor_SetNodePosition(ax::NodeEditor::NodeId id, const float pos[2]) {
   ax::NodeEditor::SetNodePosition(id, ImVec2(pos[0], pos[1]));
@@ -5191,7 +5301,9 @@ void node_editor_getNodeSize(ax::NodeEditor::NodeId id, float *size) {
   size[1] = node_size.y;
 }
 
-bool node_editor_DeleteNode(ax::NodeEditor::NodeId id) { return ax::NodeEditor::DeleteNode(id); }
+bool node_editor_DeleteNode(ax::NodeEditor::NodeId id) {
+  return ax::NodeEditor::DeleteNode(id);
+}
 
 //
 // Pin
@@ -5200,9 +5312,13 @@ void node_editor_BeginPin(ax::NodeEditor::PinId id, ax::NodeEditor::PinKind kind
   ax::NodeEditor::BeginPin(id, kind);
 }
 
-void node_editor_EndPin() { ax::NodeEditor::EndPin(); }
+void node_editor_EndPin() {
+  ax::NodeEditor::EndPin();
+}
 
-bool node_editor_PinHadAnyLinks(ax::NodeEditor::PinId pinId) { return ax::NodeEditor::PinHadAnyLinks(pinId); }
+bool node_editor_PinHadAnyLinks(ax::NodeEditor::PinId pinId) {
+  return ax::NodeEditor::PinHadAnyLinks(pinId);
+}
 
 void node_editor_PinRect(const float a[2], const float b[2]) {
   ax::NodeEditor::PinRect(ImVec2(a[0], a[1]), ImVec2(b[0], b[1]));
@@ -5212,9 +5328,13 @@ void node_editor_PinPivotRect(const float a[2], const float b[2]) {
   ax::NodeEditor::PinPivotRect(ImVec2(a[0], a[1]), ImVec2(b[0], b[1]));
 }
 
-void node_editor_PinPivotSize(const float size[2]) { ax::NodeEditor::PinPivotSize(ImVec2(size[0], size[1])); }
+void node_editor_PinPivotSize(const float size[2]) {
+  ax::NodeEditor::PinPivotSize(ImVec2(size[0], size[1]));
+}
 
-void node_editor_PinPivotScale(const float scale[2]) { ax::NodeEditor::PinPivotScale(ImVec2(scale[0], scale[1])); }
+void node_editor_PinPivotScale(const float scale[2]) {
+  ax::NodeEditor::PinPivotScale(ImVec2(scale[0], scale[1]));
+}
 
 void node_editor_PinPivotAlignment(const float alignment[2]) {
   ax::NodeEditor::PinPivotAlignment(ImVec2(alignment[0], alignment[1]));
@@ -5223,22 +5343,35 @@ void node_editor_PinPivotAlignment(const float alignment[2]) {
 //
 // Link
 //
-bool node_editor_Link(ax::NodeEditor::LinkId id, ax::NodeEditor::PinId startPinId, ax::NodeEditor::PinId endPinId,
-                      const float color[4], float thickness) {
+bool node_editor_Link(ax::NodeEditor::LinkId id,
+                      ax::NodeEditor::PinId startPinId,
+                      ax::NodeEditor::PinId endPinId,
+                      const float color[4],
+                      float thickness) {
   return ax::NodeEditor::Link(id, startPinId, endPinId, ImVec4(color[0], color[1], color[2], color[3]), thickness);
 }
 
-bool node_editor_DeleteLink(ax::NodeEditor::LinkId id) { return ax::NodeEditor::DeleteLink(id); }
+bool node_editor_DeleteLink(ax::NodeEditor::LinkId id) {
+  return ax::NodeEditor::DeleteLink(id);
+}
 
-int node_editor_BreakPinLinks(ax::NodeEditor::PinId id) { return ax::NodeEditor::BreakLinks(id); }
+int node_editor_BreakPinLinks(ax::NodeEditor::PinId id) {
+  return ax::NodeEditor::BreakLinks(id);
+}
 
 // Groups
-void node_editor_Group(const float size[2]) { ax::NodeEditor::Group(ImVec2(size[0], size[1])); }
+void node_editor_Group(const float size[2]) {
+  ax::NodeEditor::Group(ImVec2(size[0], size[1]));
+}
 
 // Created
-bool node_editor_BeginCreate() { return ax::NodeEditor::BeginCreate(); }
+bool node_editor_BeginCreate() {
+  return ax::NodeEditor::BeginCreate();
+}
 
-void node_editor_EndCreate() { ax::NodeEditor::EndCreate(); }
+void node_editor_EndCreate() {
+  ax::NodeEditor::EndCreate();
+}
 
 bool node_editor_QueryNewLink(ax::NodeEditor::PinId *startId, ax::NodeEditor::PinId *endId) {
   return ax::NodeEditor::QueryNewLink(startId, endId);
@@ -5253,25 +5386,36 @@ void node_editor_RejectNewItem(const float color[4], float thickness) {
 }
 
 // Delete
-bool node_editor_BeginDelete() { return ax::NodeEditor::BeginDelete(); }
+bool node_editor_BeginDelete() {
+  return ax::NodeEditor::BeginDelete();
+}
 
-void node_editor_EndDelete() { ax::NodeEditor::EndDelete(); }
+void node_editor_EndDelete() {
+  ax::NodeEditor::EndDelete();
+}
 
-bool node_editor_QueryDeletedLink(ax::NodeEditor::LinkId *linkId, ax::NodeEditor::PinId *startId,
+bool node_editor_QueryDeletedLink(ax::NodeEditor::LinkId *linkId,
+                                  ax::NodeEditor::PinId *startId,
                                   ax::NodeEditor::PinId *endId) {
   return ax::NodeEditor::QueryDeletedLink(linkId, startId, endId);
 }
 
-bool node_editor_QueryDeletedNode(ax::NodeEditor::NodeId *nodeId) { return ax::NodeEditor::QueryDeletedNode(nodeId); }
+bool node_editor_QueryDeletedNode(ax::NodeEditor::NodeId *nodeId) {
+  return ax::NodeEditor::QueryDeletedNode(nodeId);
+}
 
 bool node_editor_AcceptDeletedItem(bool deleteDependencies) {
   return ax::NodeEditor::AcceptDeletedItem(deleteDependencies);
 }
 
-void node_editor_RejectDeletedItem() { ax::NodeEditor::RejectDeletedItem(); }
+void node_editor_RejectDeletedItem() {
+  ax::NodeEditor::RejectDeletedItem();
+}
 
 // Style
-ax::NodeEditor::Style node_editor_GetStyle() { return ax::NodeEditor::GetStyle(); }
+ax::NodeEditor::Style node_editor_GetStyle() {
+  return ax::NodeEditor::GetStyle();
+}
 
 const char *node_editor_GetStyleColorName(ax::NodeEditor::StyleColor colorIndex) {
   return ax::NodeEditor::GetStyleColorName(colorIndex);
@@ -5281,7 +5425,9 @@ void node_editor_PushStyleColor(ax::NodeEditor::StyleColor colorIndex, const ImV
   ax::NodeEditor::PushStyleColor(colorIndex, *color);
 }
 
-void node_editor_PopStyleColor(int count) { ax::NodeEditor::PopStyleColor(count); }
+void node_editor_PopStyleColor(int count) {
+  ax::NodeEditor::PopStyleColor(count);
+}
 
 void node_editor_PushStyleVarF(ax::NodeEditor::StyleVar varIndex, float value) {
   ax::NodeEditor::PushStyleVar(varIndex, value);
@@ -5295,15 +5441,23 @@ void node_editor_PushStyleVar4f(ax::NodeEditor::StyleVar varIndex, const ImVec4 
   ax::NodeEditor::PushStyleVar(varIndex, *value);
 }
 
-void node_editor_PopStyleVar(int count) { ax::NodeEditor::PopStyleVar(count); }
+void node_editor_PopStyleVar(int count) {
+  ax::NodeEditor::PopStyleVar(count);
+}
 
 // Selection
 
-bool node_editor_HasSelectionChanged() { return ax::NodeEditor::HasSelectionChanged(); }
+bool node_editor_HasSelectionChanged() {
+  return ax::NodeEditor::HasSelectionChanged();
+}
 
-int node_editor_GetSelectedObjectCount() { return ax::NodeEditor::GetSelectedObjectCount(); }
+int node_editor_GetSelectedObjectCount() {
+  return ax::NodeEditor::GetSelectedObjectCount();
+}
 
-void node_editor_ClearSelection() { return ax::NodeEditor::ClearSelection(); }
+void node_editor_ClearSelection() {
+  return ax::NodeEditor::ClearSelection();
+}
 
 int node_editor_GetSelectedNodes(ax::NodeEditor::NodeId *nodes, int size) {
   return ax::NodeEditor::GetSelectedNodes(nodes, size);
@@ -5313,9 +5467,13 @@ int node_editor_GetSelectedLinks(ax::NodeEditor::LinkId *links, int size) {
   return ax::NodeEditor::GetSelectedLinks(links, size);
 }
 
-ImDrawList *node_editor_GetHintForegroundDrawList() { return ax::NodeEditor::GetHintForegroundDrawList(); }
+ImDrawList *node_editor_GetHintForegroundDrawList() {
+  return ax::NodeEditor::GetHintForegroundDrawList();
+}
 
-ImDrawList *node_editor_GetHintBackgroundDrawList() { return ax::NodeEditor::GetHintBackgroundDrawList(); }
+ImDrawList *node_editor_GetHintBackgroundDrawList() {
+  return ax::NodeEditor::GetHintBackgroundDrawList();
+}
 
 ImDrawList *node_editor_GetNodeBackgroundDrawList(ax::NodeEditor::NodeId nodeId) {
   return ax::NodeEditor::GetNodeBackgroundDrawList(nodeId);

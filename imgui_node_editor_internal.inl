@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// VERSION 0.9.1
+// VERSION 0.9.4
 //
 // LICENSE
 //   This software is dual-licensed to the public domain and under the following
@@ -38,7 +38,9 @@ namespace Detail {
 //    );
 //}
 
-inline ImRect ImGui_GetItemRect() { return ImRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax()); }
+inline ImRect ImGui_GetItemRect() {
+  return ImRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax());
+}
 
 inline ImVec2 ImGui_GetMouseClickPos(ImGuiMouseButton buttonIndex) {
   if (ImGui::IsMouseDown(buttonIndex))

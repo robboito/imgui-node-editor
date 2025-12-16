@@ -58,7 +58,9 @@ struct value {
   value(const char *v) : m_Type(construct(m_Storage, v)) {}
   value(boolean v) : m_Type(construct(m_Storage, v)) {}
   value(number v) : m_Type(construct(m_Storage, v)) {}
-  ~value() { destruct(m_Storage, m_Type); }
+  ~value() {
+    destruct(m_Storage, m_Type);
+  }
 
   value &operator=(value &&other) {
     if (this != &other) {
@@ -124,9 +126,13 @@ struct value {
     return *this;
   }
 
-  type_t type() const { return m_Type; }
+  type_t type() const {
+    return m_Type;
+  }
 
-  operator type_t() const { return m_Type; }
+  operator type_t() const {
+    return m_Type;
+  }
 
   value &operator[](size_t index);
   const value &operator[](size_t index) const;
@@ -140,15 +146,33 @@ struct value {
 
   size_t erase(const string &key);
 
-  bool is_primitive() const { return is_string() || is_number() || is_boolean() || is_null(); }
-  bool is_structured() const { return is_object() || is_array(); }
-  bool is_null() const { return m_Type == type_t::null; }
-  bool is_object() const { return m_Type == type_t::object; }
-  bool is_array() const { return m_Type == type_t::array; }
-  bool is_string() const { return m_Type == type_t::string; }
-  bool is_boolean() const { return m_Type == type_t::boolean; }
-  bool is_number() const { return m_Type == type_t::number; }
-  bool is_discarded() const { return m_Type == type_t::discarded; }
+  bool is_primitive() const {
+    return is_string() || is_number() || is_boolean() || is_null();
+  }
+  bool is_structured() const {
+    return is_object() || is_array();
+  }
+  bool is_null() const {
+    return m_Type == type_t::null;
+  }
+  bool is_object() const {
+    return m_Type == type_t::object;
+  }
+  bool is_array() const {
+    return m_Type == type_t::array;
+  }
+  bool is_string() const {
+    return m_Type == type_t::string;
+  }
+  bool is_boolean() const {
+    return m_Type == type_t::boolean;
+  }
+  bool is_number() const {
+    return m_Type == type_t::number;
+  }
+  bool is_discarded() const {
+    return m_Type == type_t::discarded;
+  }
 
   template <typename T> const T &get() const;
   template <typename T> T &get();
@@ -160,7 +184,9 @@ struct value {
 
   void swap(value &other);
 
-  inline friend void swap(value &lhs, value &rhs) { lhs.swap(rhs); }
+  inline friend void swap(value &lhs, value &rhs) {
+    lhs.swap(rhs);
+  }
 
   // Returns discarded value for invalid inputs.
   static value parse(const string &data);
@@ -188,16 +214,36 @@ private:
 #undef CRUDE_MAX2
   using storage_t = std::aligned_storage<max_size, max_align>::type;
 
-  static object *object_ptr(storage_t &storage) { return reinterpret_cast<object *>(&storage); }
-  static const object *object_ptr(const storage_t &storage) { return reinterpret_cast<const object *>(&storage); }
-  static array *array_ptr(storage_t &storage) { return reinterpret_cast<array *>(&storage); }
-  static const array *array_ptr(const storage_t &storage) { return reinterpret_cast<const array *>(&storage); }
-  static string *string_ptr(storage_t &storage) { return reinterpret_cast<string *>(&storage); }
-  static const string *string_ptr(const storage_t &storage) { return reinterpret_cast<const string *>(&storage); }
-  static boolean *boolean_ptr(storage_t &storage) { return reinterpret_cast<boolean *>(&storage); }
-  static const boolean *boolean_ptr(const storage_t &storage) { return reinterpret_cast<const boolean *>(&storage); }
-  static number *number_ptr(storage_t &storage) { return reinterpret_cast<number *>(&storage); }
-  static const number *number_ptr(const storage_t &storage) { return reinterpret_cast<const number *>(&storage); }
+  static object *object_ptr(storage_t &storage) {
+    return reinterpret_cast<object *>(&storage);
+  }
+  static const object *object_ptr(const storage_t &storage) {
+    return reinterpret_cast<const object *>(&storage);
+  }
+  static array *array_ptr(storage_t &storage) {
+    return reinterpret_cast<array *>(&storage);
+  }
+  static const array *array_ptr(const storage_t &storage) {
+    return reinterpret_cast<const array *>(&storage);
+  }
+  static string *string_ptr(storage_t &storage) {
+    return reinterpret_cast<string *>(&storage);
+  }
+  static const string *string_ptr(const storage_t &storage) {
+    return reinterpret_cast<const string *>(&storage);
+  }
+  static boolean *boolean_ptr(storage_t &storage) {
+    return reinterpret_cast<boolean *>(&storage);
+  }
+  static const boolean *boolean_ptr(const storage_t &storage) {
+    return reinterpret_cast<const boolean *>(&storage);
+  }
+  static number *number_ptr(storage_t &storage) {
+    return reinterpret_cast<number *>(&storage);
+  }
+  static const number *number_ptr(const storage_t &storage) {
+    return reinterpret_cast<const number *>(&storage);
+  }
 
   static type_t construct(storage_t &storage, type_t type) {
     switch (type) {

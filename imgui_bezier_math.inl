@@ -18,7 +18,9 @@
 #include <map> // used in ImCubicBezierFixedStep
 
 //------------------------------------------------------------------------------
-template <typename T> inline T ImLinearBezier(const T &p0, const T &p1, float t) { return p0 + t * (p1 - p0); }
+template <typename T> inline T ImLinearBezier(const T &p0, const T &p1, float t) {
+  return p0 + t * (p1 - p0);
+}
 
 template <typename T> inline T ImLinearBezierDt(const T &p0, const T &p1, float t) {
   IM_UNUSED(t);
@@ -216,8 +218,12 @@ inline ImRect ImCubicBezierBoundingRect(const ImCubicBezierPoints &curve) {
   return ImCubicBezierBoundingRect(curve.P0, curve.P1, curve.P2, curve.P3);
 }
 
-inline ImProjectResult ImProjectOnCubicBezier(const ImVec2 &point, const ImVec2 &p0, const ImVec2 &p1, const ImVec2 &p2,
-                                              const ImVec2 &p3, const int subdivisions) {
+inline ImProjectResult ImProjectOnCubicBezier(const ImVec2 &point,
+                                              const ImVec2 &p0,
+                                              const ImVec2 &p1,
+                                              const ImVec2 &p2,
+                                              const ImVec2 &p3,
+                                              const int subdivisions) {
   // http://pomax.github.io/bezierinfo/#projections
 
   const float epsilon = 1e-5f;
@@ -269,13 +275,13 @@ inline ImProjectResult ImProjectOnCubicBezier(const ImVec2 &point, const ImVec2 
   return result;
 }
 
-inline ImProjectResult ImProjectOnCubicBezier(const ImVec2 &p, const ImCubicBezierPoints &curve,
-                                              const int subdivisions) {
+inline ImProjectResult
+ImProjectOnCubicBezier(const ImVec2 &p, const ImCubicBezierPoints &curve, const int subdivisions) {
   return ImProjectOnCubicBezier(p, curve.P0, curve.P1, curve.P2, curve.P3, subdivisions);
 }
 
-inline ImCubicBezierIntersectResult ImCubicBezierLineIntersect(const ImVec2 &p0, const ImVec2 &p1, const ImVec2 &p2,
-                                                               const ImVec2 &p3, const ImVec2 &a0, const ImVec2 &a1) {
+inline ImCubicBezierIntersectResult ImCubicBezierLineIntersect(
+    const ImVec2 &p0, const ImVec2 &p1, const ImVec2 &p2, const ImVec2 &p3, const ImVec2 &a0, const ImVec2 &a1) {
   auto cubic_roots = [](float a, float b, float c, float d, float *roots) -> int {
     int count = 0;
 
@@ -389,14 +395,21 @@ inline ImCubicBezierIntersectResult ImCubicBezierLineIntersect(const ImCubicBezi
   return ImCubicBezierLineIntersect(curve.P0, curve.P1, curve.P2, curve.P3, line.A, line.B);
 }
 
-inline void ImCubicBezierSubdivide(ImCubicBezierSubdivideCallback callback, void *user_pointer, const ImVec2 &p0,
-                                   const ImVec2 &p1, const ImVec2 &p2, const ImVec2 &p3, float tess_tol,
+inline void ImCubicBezierSubdivide(ImCubicBezierSubdivideCallback callback,
+                                   void *user_pointer,
+                                   const ImVec2 &p0,
+                                   const ImVec2 &p1,
+                                   const ImVec2 &p2,
+                                   const ImVec2 &p3,
+                                   float tess_tol,
                                    ImCubicBezierSubdivideFlags flags) {
   return ImCubicBezierSubdivide(callback, user_pointer, ImCubicBezierPoints{p0, p1, p2, p3}, tess_tol, flags);
 }
 
-inline void ImCubicBezierSubdivide(ImCubicBezierSubdivideCallback callback, void *user_pointer,
-                                   const ImCubicBezierPoints &curve, float tess_tol,
+inline void ImCubicBezierSubdivide(ImCubicBezierSubdivideCallback callback,
+                                   void *user_pointer,
+                                   const ImCubicBezierPoints &curve,
+                                   float tess_tol,
                                    ImCubicBezierSubdivideFlags flags) {
   struct Tesselator {
     ImCubicBezierSubdivideCallback Callback;
@@ -450,8 +463,13 @@ inline void ImCubicBezierSubdivide(ImCubicBezierSubdivideCallback callback, void
 }
 
 template <typename F>
-inline void ImCubicBezierSubdivide(F &callback, const ImVec2 &p0, const ImVec2 &p1, const ImVec2 &p2, const ImVec2 &p3,
-                                   float tess_tol, ImCubicBezierSubdivideFlags flags) {
+inline void ImCubicBezierSubdivide(F &callback,
+                                   const ImVec2 &p0,
+                                   const ImVec2 &p1,
+                                   const ImVec2 &p2,
+                                   const ImVec2 &p3,
+                                   float tess_tol,
+                                   ImCubicBezierSubdivideFlags flags) {
   auto handler = [](const ImCubicBezierSubdivideSample &p, void *user_pointer) {
     auto &callback = *reinterpret_cast<F *>(user_pointer);
     callback(p);
@@ -461,7 +479,9 @@ inline void ImCubicBezierSubdivide(F &callback, const ImVec2 &p0, const ImVec2 &
 }
 
 template <typename F>
-inline void ImCubicBezierSubdivide(F &callback, const ImCubicBezierPoints &curve, float tess_tol,
+inline void ImCubicBezierSubdivide(F &callback,
+                                   const ImCubicBezierPoints &curve,
+                                   float tess_tol,
                                    ImCubicBezierSubdivideFlags flags) {
   auto handler = [](const ImCubicBezierSubdivideSample &p, void *user_pointer) {
     auto &callback = *reinterpret_cast<F *>(user_pointer);
@@ -471,9 +491,16 @@ inline void ImCubicBezierSubdivide(F &callback, const ImCubicBezierPoints &curve
   ImCubicBezierSubdivide(handler, &callback, curve, tess_tol, flags);
 }
 
-inline void ImCubicBezierFixedStep(ImCubicBezierFixedStepCallback callback, void *user_pointer, const ImVec2 &p0,
-                                   const ImVec2 &p1, const ImVec2 &p2, const ImVec2 &p3, float step, bool overshoot,
-                                   float max_value_error, float max_t_error) {
+inline void ImCubicBezierFixedStep(ImCubicBezierFixedStepCallback callback,
+                                   void *user_pointer,
+                                   const ImVec2 &p0,
+                                   const ImVec2 &p1,
+                                   const ImVec2 &p2,
+                                   const ImVec2 &p3,
+                                   float step,
+                                   bool overshoot,
+                                   float max_value_error,
+                                   float max_t_error) {
   if (step <= 0.0f || !callback || max_value_error <= 0 || max_t_error <= 0)
     return;
 
@@ -542,8 +569,12 @@ inline void ImCubicBezierFixedStep(ImCubicBezierFixedStepCallback callback, void
   }
 }
 
-inline void ImCubicBezierFixedStep(ImCubicBezierFixedStepCallback callback, void *user_pointer,
-                                   const ImCubicBezierPoints &curve, float step, bool overshoot, float max_value_error,
+inline void ImCubicBezierFixedStep(ImCubicBezierFixedStepCallback callback,
+                                   void *user_pointer,
+                                   const ImCubicBezierPoints &curve,
+                                   float step,
+                                   bool overshoot,
+                                   float max_value_error,
                                    float max_t_error) {
   ImCubicBezierFixedStep(callback, user_pointer, curve.P0, curve.P1, curve.P2, curve.P3, step, overshoot,
                          max_value_error, max_t_error);
@@ -551,8 +582,15 @@ inline void ImCubicBezierFixedStep(ImCubicBezierFixedStepCallback callback, void
 
 // F has signature void(const ImCubicBezierFixedStepSample& p)
 template <typename F>
-inline void ImCubicBezierFixedStep(F &callback, const ImVec2 &p0, const ImVec2 &p1, const ImVec2 &p2, const ImVec2 &p3,
-                                   float step, bool overshoot, float max_value_error, float max_t_error) {
+inline void ImCubicBezierFixedStep(F &callback,
+                                   const ImVec2 &p0,
+                                   const ImVec2 &p1,
+                                   const ImVec2 &p2,
+                                   const ImVec2 &p3,
+                                   float step,
+                                   bool overshoot,
+                                   float max_value_error,
+                                   float max_t_error) {
   auto handler = [](ImCubicBezierFixedStepSample &sample, void *user_pointer) {
     auto &callback = *reinterpret_cast<F *>(user_pointer);
     callback(sample);
@@ -562,8 +600,12 @@ inline void ImCubicBezierFixedStep(F &callback, const ImVec2 &p0, const ImVec2 &
 }
 
 template <typename F>
-inline void ImCubicBezierFixedStep(F &callback, const ImCubicBezierPoints &curve, float step, bool overshoot,
-                                   float max_value_error, float max_t_error) {
+inline void ImCubicBezierFixedStep(F &callback,
+                                   const ImCubicBezierPoints &curve,
+                                   float step,
+                                   bool overshoot,
+                                   float max_value_error,
+                                   float max_t_error) {
   auto handler = [](ImCubicBezierFixedStepSample &sample, void *user_pointer) {
     auto &callback = *reinterpret_cast<F *>(user_pointer);
     callback(sample);

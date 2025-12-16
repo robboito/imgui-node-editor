@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// VERSION 0.9.1
+// VERSION 0.9.4
 //
 // LICENSE
 //   This software is dual-licensed to the public domain and under the following
@@ -52,7 +52,9 @@ inline ImLine ImRect_ClosestLine(const ImRect &rect_a, const ImRect &rect_b, flo
 //------------------------------------------------------------------------------
 namespace ImEasing {
 
-template <typename V, typename T> inline V EaseOutQuad(V b, V c, T t) { return b - c * (t * (t - 2)); }
+template <typename V, typename T> inline V EaseOutQuad(V b, V c, T t) {
+  return b - c * (t * (t - 2));
+}
 
 } // namespace ImEasing
 

@@ -88,7 +88,9 @@ static inline ImVec2 ImSelectPositive(const ImVec2 &lhs, const ImVec2 &rhs) {
   return ImVec2(lhs.x > 0.0f ? lhs.x : rhs.x, lhs.y > 0.0f ? lhs.y : rhs.y);
 }
 
-bool ImGuiEx::Canvas::Begin(const char *id, const ImVec2 &size) { return Begin(ImGui::GetID(id), size); }
+bool ImGuiEx::Canvas::Begin(const char *id, const ImVec2 &size) {
+  return Begin(ImGui::GetID(id), size);
+}
 
 bool ImGuiEx::Canvas::Begin(ImGuiID id, const ImVec2 &size) {
   IM_ASSERT(m_InBeginEnd == false);
@@ -180,7 +182,9 @@ void ImGuiEx::Canvas::End() {
   m_InBeginEnd = false;
 }
 
-void ImGuiEx::Canvas::SetView(const ImVec2 &origin, float scale) { SetView(CanvasView(origin, scale)); }
+void ImGuiEx::Canvas::SetView(const ImVec2 &origin, float scale) {
+  SetView(CanvasView(origin, scale));
+}
 
 void ImGuiEx::Canvas::SetView(const CanvasView &view) {
   if (m_InBeginEnd)
@@ -274,15 +278,21 @@ void ImGuiEx::Canvas::Resume() {
     EnterLocalSpace();
 }
 
-ImVec2 ImGuiEx::Canvas::FromLocal(const ImVec2 &point) const { return point * m_View.Scale + m_ViewTransformPosition; }
+ImVec2 ImGuiEx::Canvas::FromLocal(const ImVec2 &point) const {
+  return point * m_View.Scale + m_ViewTransformPosition;
+}
 
 ImVec2 ImGuiEx::Canvas::FromLocal(const ImVec2 &point, const CanvasView &view) const {
   return point * view.Scale + view.Origin + m_WidgetPosition;
 }
 
-ImVec2 ImGuiEx::Canvas::FromLocalV(const ImVec2 &vector) const { return vector * m_View.Scale; }
+ImVec2 ImGuiEx::Canvas::FromLocalV(const ImVec2 &vector) const {
+  return vector * m_View.Scale;
+}
 
-ImVec2 ImGuiEx::Canvas::FromLocalV(const ImVec2 &vector, const CanvasView &view) const { return vector * view.Scale; }
+ImVec2 ImGuiEx::Canvas::FromLocalV(const ImVec2 &vector, const CanvasView &view) const {
+  return vector * view.Scale;
+}
 
 ImVec2 ImGuiEx::Canvas::ToLocal(const ImVec2 &point) const {
   return (point - m_ViewTransformPosition) * m_View.InvScale;
@@ -292,9 +302,13 @@ ImVec2 ImGuiEx::Canvas::ToLocal(const ImVec2 &point, const CanvasView &view) con
   return (point - view.Origin - m_WidgetPosition) * view.InvScale;
 }
 
-ImVec2 ImGuiEx::Canvas::ToLocalV(const ImVec2 &vector) const { return vector * m_View.InvScale; }
+ImVec2 ImGuiEx::Canvas::ToLocalV(const ImVec2 &vector) const {
+  return vector * m_View.InvScale;
+}
 
-ImVec2 ImGuiEx::Canvas::ToLocalV(const ImVec2 &vector, const CanvasView &view) const { return vector * view.InvScale; }
+ImVec2 ImGuiEx::Canvas::ToLocalV(const ImVec2 &vector, const CanvasView &view) const {
+  return vector * view.InvScale;
+}
 
 ImRect ImGuiEx::Canvas::CalcViewRect(const CanvasView &view) const {
   ImRect result;
@@ -303,7 +317,9 @@ ImRect ImGuiEx::Canvas::CalcViewRect(const CanvasView &view) const {
   return result;
 }
 
-void ImGuiEx::Canvas::UpdateViewTransformPosition() { m_ViewTransformPosition = m_View.Origin + m_WidgetPosition; }
+void ImGuiEx::Canvas::UpdateViewTransformPosition() {
+  m_ViewTransformPosition = m_View.Origin + m_WidgetPosition;
+}
 
 void ImGuiEx::Canvas::SaveInputState() {
   auto &io = ImGui::GetIO();
